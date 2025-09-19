@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinokkio.az — Qeydiyyat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header style="display: flex; justify-content: center; align-items: center;">
+    <a href="index.html">
+      <img src="Logo.png" alt="Pinokkio.az Logo" class="brand-logo" style="display: block; max-height: 80px;">
+    </a>
+  </header>
+  <main class="form-container">
+    <div class="form-box">
+      <h2>Qeydiyyatdan keçin</h2>
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="name">Ad</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="surname">Soyad</label>
+          <input type="text" id="surname" name="surname" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email adresi</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Şifrə</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group">
+          <label for="country">Yaşadığı şəhər</label>
+          <input type="text" id="country" name="country" required>
+        </div>
+        <div class="form-group">
+          <label for="city">Posta kodu</label>
+          <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+          <label for="dob">Doğum tarixi</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="myDropdown">Cins</label>
+<select id="myDropdown" name="myOption">
+
+  <option value="option1">Kişi</option>
+  <option value="option2">Qadın</option>
+  <option value="option3">Digər</option>
+</select>
+
+        </div>
+        <button type="submit" class="btn-primary">Qeydiyyatdan keç</button>
+        <div class="link-text">
+          Hesabın var? <a href="login.html">Giriş et</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Pinokkio.az — Bütün hüquqları qorunur.
+  </footer>
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Səhifənin yenilənməsinin qarşısını alır
+
+        // Formdakı bütün məlumatları yığırıq
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        // Backend-ə göndəriləcək məlumatlar
+        const registrationData = {
+            name: data.name,
+            surname: data.surname,
+            email: data.email,
+            password: data.password
+        };
+
+        try {
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(registrationData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('Qeydiyyat uğurla tamamlandı! Zəhmət olmasa hesabınıza daxil olun.');
+                window.location.href = 'login.html'; // Giriş səhifəsinə yönləndiririk
+            } else {
+                // Əgər serverdən xəta mesajı gəlsə, onu göstəririk
+                alert(`Xəta: ${result.msg}`);
+            }
+        } catch (error) {
+            console.error('Qeydiyyat zamanı xəta:', error);
+            alert('Serverə qoşulmaq mümkün olmadı. Zəhmət olmasa bir az sonra yenidən cəhd edin.');
+        }
+    });
+</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

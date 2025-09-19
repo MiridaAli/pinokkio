@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinokkio.az — Əlaqə</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+     <div class="brand">
+  <a href="index.html">
+    <img src="Logo.png" alt="Pinokkio.az Logo" class="brand-logo">
+  </a>
+</div>
+  </header>
+
+  <main class="form-container">
+    <div class="form-box">
+      <h2>Bizimlə Əlaqə Saxlayın</h2>
+      <p>Suallarınız, rəy və təklifləriniz üçün bizə yaza bilərsiniz. Ən qısa zamanda cavab verəcəyik.</p>
+      
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="name">Adınız</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email adresi</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Mesajınız</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Göndər</button>
+      </form>
+
+      <div class="info-box">
+        <p style="margin-bottom: 8px;">Əlaqə məlumatları:</p>
+        <p style="margin: 0;">Email: info@pinokkio.az</p>
+        <p style="margin: 0;">Telefon: +994 55 891 56 31</p>
+      </div>
+
+      <div class="social-links">
+        <a href="https://wa.me/994558915631" target="_blank" aria-label="WhatsApp">
+          <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp Icon" width="24" height="24"/>
+        </a>
+        <a href="https://www.instagram.com/pinokkio.az/" target="_blank" aria-label="Instagram">
+          <img src="https://img.icons8.com/color/48/000000/instagram-new--v1.png" alt="Instagram Icon" width="24" height="24"/>
+        </a>
+        <a href="https://www.tiktok.com/pinokkio.az" target="_blank" aria-label="Tiktok">
+          <img src="https://img.icons8.com/ios-glyphs/30/tiktok.png" alt="Tiktok Icon" width="24" height="24"/>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Pinokkio.az — Bütün hüquqları qorunur.
+  </footer>
+  
+ <script src="script.js"></script>
+</body>
+</html>

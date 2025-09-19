@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinokkio.az — Giriş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header style="display: flex; justify-content: center; align-items: center;">
+    <a href="index.html">
+      <img src="Logo.png" alt="Pinokkio.az Logo" class="brand-logo" style="display: block; max-height: 80px;">
+    </a>
+  </header>
+
+  <main class="form-container">
+    <div class="form-box">
+      <h2>Hesabınıza daxil olun</h2>
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="email">Email adresi</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Şifrə</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="link-group">
+          <a href="#">Şifrəmi unuttum</a>
+        </div>
+        <div style="margin-top:24px">
+          <button type="submit" class="btn-primary">Giriş et</button>
+        </div>
+        <div class="link-text">
+          Hesabın yoxdur? <a href="register.html">Qeydiyyatdan keç</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Pinokkio.az — Bütün hüquqları qorunur. 
+  </footer>
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Token-i brauzerin yaddaşında saxlayırıq
+                localStorage.setItem('pinokkio_token', result.token);
+                alert('Hesabınıza uğurla daxil oldunuz!');
+                window.location.href = 'index.html'; // Ana səhifəyə yönləndiririk
+            } else {
+                alert(`Xəta: ${result.msg}`);
+            }
+        } catch (error) {
+            console.error('Giriş zamanı xəta:', error);
+            alert('Serverə qoşulmaq mümkün olmadı. Zəhmət olmasa bir az sonra yenidən cəhd edin.');
+        }
+    });
+</script>
+</body>
+</html>

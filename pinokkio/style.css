@@ -1,0 +1,159 @@
+/* Pinokkio.az - Birləşdirilmiş Stil Cədvəli */
+
+/* --- Ümumi Stillər və Dəyişənlər --- */
+:root {
+  --green: #1e3b21;
+  --yellow: #FFD700;
+  --cream: #FBF6E9;
+  --text: #08332a;
+  --muted: #f1f1f1;
+  --radius: 12px;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container { max-width: 1100px; margin: 28px auto; padding: 0 18px; }
+footer { padding: 22px 6%; margin-top: 32px; text-align: center; color: #284c3f; }
+
+/* --- Header --- */
+header {
+  background: var(--green);
+  color: var(--cream);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo-image { width: 100%; height: 100%; object-fit: cover; }
+/* Bu stilləri .brand h1 və .logo-circle yerinə əlavə edin */
+
+.brand-logo {
+    height: 52px; /* Logonun hündürlüyü (istəyə görə dəyişə bilərsiniz) */
+    display: block; /* Şəklin altındakı əlavə boşluğun qarşısını alır */
+}
+nav a { color: var(--cream); margin-left: 18px; text-decoration: none; font-weight: 500; }
+.small-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 8px 22px;
+  border-radius: 10px;
+  color: var(--cream);
+  cursor: pointer;
+  text-decoration: none;
+}
+.cart-btn { position: relative; }
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--yellow);
+  color: var(--green);
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* --- Düymələr --- */
+.btn-primary {
+  background: var(--yellow);
+  color: var(--green);
+  border: none;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+/* --- Hero (Ana Səhifə) --- */
+.hero { display: flex; gap: 32px; align-items: center; padding: 56px 6%; background: var(--green); color: var(--cream); }
+.hero-left { flex: 1; }
+.hero h2 { font-size: 48px; margin: 0 0 18px 0; line-height: 1.02; font-weight: 700; }
+.hero p { margin: 0 0 22px 0; opacity: .95; }
+.hero-right { width: 420px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pin-thumb { width: 300px; height: 300px;  border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.pin-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+/* --- Məhsul Kartları və Grid --- */
+.section-title { font-size: 22px; margin: 14px 0 12px 0; color: var(--green); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card { background: white; border-radius: 12px; padding: 14px; box-shadow: 0 8px 22px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 12px; }
+.product-img { height: 160px; border-radius: 8px; background: linear-gradient(180deg, #f7f7f7, #eee); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.product-title { font-weight: 600; }
+.product-bottom { display: flex; justify-content: space-between; align-items: center; }
+.price { font-weight: 700; color: var(--green); }
+.add-btn { background: var(--yellow); border: none; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-weight: 700; color: var(--green); }
+
+/* --- Kateqoriya Naviqasiyası (Mağaza səhifəsi) --- */
+.category-nav { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; padding: 16px; background: var(--green); color: var(--cream); border-radius: 12px; }
+.category-nav a { color: var(--cream); text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 8px; transition: background-color 0.2s ease-in-out; }
+.category-nav a.active, .category-nav a:hover { background: var(--yellow); color: var(--green); }
+
+/* --- Newsletter (Ana Səhifə) --- */
+.newsletter { background: var(--green); color: var(--cream); padding: 26px; border-radius: 14px; margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.newsletter input { flex: 1; padding: 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,.12); background: transparent; color: var(--cream); }
+.newsletter input::placeholder { color: rgba(255,255,255,.7); }
+
+/* --- Formalar (Giriş, Qeydiyyat, Əlaqə) --- */
+.form-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.form-box { width: 100%; max-width: 480px; padding: 32px; background: white; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.form-box h2 { text-align: center; color: var(--green); margin: 0 0 24px 0; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; text-align: left; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--muted); border-radius: 10px; font-size: 16px; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: 2px solid var(--green); border-color: var(--green); }
+.link-group { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; }
+.link-group a { color: var(--green); text-decoration: none; font-weight: 600; }
+.link-text { display: block; text-align: center; margin-top: 20px; font-size: 14px; }
+.link-text a { color: var(--green); text-decoration: underline; font-weight: 600; }
+.info-box { margin-top: 24px; padding: 16px; background: var(--cream); border-radius: 12px; text-align: center; }
+.social-links { margin-top: 24px; text-align: center; }
+.social-links a { display: inline-block; margin: 0 10px; }
+
+/* --- Modal Pəncərələr (Səbət, Şəkil) --- */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+.modal.open { display: flex; }
+.panel { width: 100%; max-width: 720px; background: white; border-radius: 14px; padding: 18px; }
+.cart-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed #eee; }
+.cart-item img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+#cartModal .small-btn { background: var(--green); color: var(--cream); border: 1px solid var(--green); }
+#cartModal .small-btn:hover { background: #004c32; }
+.image-modal .panel { max-width: 90%; max-height: 90%; background: transparent; padding: 0; box-shadow: none; display: flex; justify-content: center; align-items: center; }
+.image-modal img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
+.image-modal .close-btn { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+
+/* --- Responsiv Dizayn --- */
+@media(max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { flex-direction: column; align-items: flex-start; padding: 36px 6%; }
+  .hero h2 { font-size: 36px; }
+  .hero-right { width: 100%; flex-direction: row; }
+  header { flex-direction: column; align-items: center; }
+  header .brand { flex-direction: column; text-align: center; gap: 8px; }
+  header nav { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; gap: 8px; }
+  .category-nav { flex-wrap: wrap; padding: 12px; }
+}
+@media(max-width: 480px) {
+  header { padding: 12px; }
+  .hero h2 { font-size: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .brand h1 { font-size: 18px; }
+  .newsletter { flex-direction: column; align-items: stretch; }
+  .newsletter > div:first-child { margin-bottom: 10px; text-align: center; }
+  .newsletter > div:last-child { width: 100%; display: flex; flex-direction: column; }
+  .newsletter input { margin-bottom: 8px; }
+  .btn-primary { width: 100%; }
+  .form-box { padding: 24px; }
+}

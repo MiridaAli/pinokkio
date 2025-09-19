@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinokkio.az — Hesabım</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+     <div class="brand">
+        <a href="index.html">
+            <img src="Logo.png" alt="Pinokkio.az Logo" class="brand-logo" >
+        </a>
+    </div>
+    <nav class="main-nav icon-nav">
+        </nav>
+  </header>
+
+  <main class="container">
+    <h3 class="section-title">Hesabım</h3>
+    <div id="account-details" class="form-box" style="margin-bottom: 40px;">
+        <p>Məlumatlar yüklənir...</p>
+    </div>
+
+    <h3 class="section-title">Sifariş Tarixçəsi</h3>
+    <div id="order-history">
+        <p>Sifarişlər yüklənir...</p>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Pinokkio.az — Bütün hüquqları qorunur.
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('pinokkio_token');
+    if (!token) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const accountDetails = document.getElementById('account-details');
+    const orderHistory = document.getElementById('order-history');
+    const API_URL = 'http://localhost:5000/api';
+
+    // İstifadəçi məlumatlarını çəkirik
+    fetch(`${API_URL}/auth/user`, { headers: { 'x-auth-token': token } })
+    .then(res => res.json())
+    .then(user => {
+        accountDetails.innerHTML = `
+            <p><strong>Ad, Soyad:</strong> ${user.name} ${user.surname || ''}</p>
+            <p><strong>Email:</strong> ${user.email}</p>
+        `;
+    }).catch(err => console.error('İstifadəçi məlumatları yüklənə bilmədi:', err));
+
+    // Sifariş tarixçəsini çəkirik
+    fetch(`${API_URL}/orders`, { headers: { 'x-auth-token': token } })
+    .then(res => res.json())
+    .then(orders => {
+        if (orders.length === 0) {
+            orderHistory.innerHTML = '<p>Sizin heç bir sifarişiniz yoxdur.</p>';
+            return;
+        }
+
+        orderHistory.innerHTML = ''; 
+        orders.forEach(order => {
+            const orderCard = document.createElement('div');
+            orderCard.className = 'form-box';
+            orderCard.style.marginBottom = '20px';
+
+            const itemsHtml = order.items.map(item => `
+                <div class="cart-item" style="padding: 10px 0;">
+                    <img src="${item.img_url}" alt="${item.title}" style="width: 50px; height: 50px;">
+                    <div style="flex: 1;">
+                        <div>${item.title}</div>
+                        <div style="opacity: 0.8; font-size: 13px;">${item.quantity} x ${item.price}₼</div>
+                    </div>
+                    <div style="font-weight: 700;">${(item.quantity * item.price).toFixed(2)}₼</div>
+                </div>
+            `).join('');
+
+            orderCard.innerHTML = `
+                <div class="product-bottom" style="margin-bottom: 10px;">
+                    <strong>Sifariş #${order.order_id}</strong>
+                    <span>Tarix: ${new Date(order.order_date).toLocaleDateString('az-AZ')}</span>
+                </div>
+                ${itemsHtml}
+                <hr style="border: 1px dashed #eee; margin: 10px 0;">
+                <div class="product-bottom">
+                    <div></div>
+                    <strong>Cəmi: ${parseFloat(order.total_amount).toFixed(2)}₼</strong>
+                </div>
+            `;
+            orderHistory.appendChild(orderCard);
+        });
+    }).catch(err => console.error('Sifarişlər yüklənə bilmədi:', err));
+});  </script>
+</body>
+</html>
